@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>How to play: AutoRogueDeckBuilder</title><style>:root{color-scheme:dark}body{max-width:46em;margin:2em auto;padding:0 1em;font:15px/1.5 system-ui,sans-serif;background:#0b0d12;color:#dde3f0}pre{white-space:pre-wrap}a{color:#6db3ff}</style></head><body><p><a href="./">Back to the game</a></p><pre># How to play AutoRogueDeckBuilder
+
+Thank you for trying it. The game is early and still changing, so the reports you send us matter more than anything (the last section says how).
+
+## Starting
+Unpack the archive anywhere you like, then:
+- **Windows:** double-click `ardb_game.exe`. If Windows warns about an unknown publisher, choose &quot;More info&quot;, then &quot;Run anyway&quot;: the game isn&#x27;t signed.
+- **Linux:** run `./ardb_game` from the unpacked folder, or double-click it in your file manager.
+
+`ardb_cli` is the same game in a terminal, typed instead of clicked (type `help` at any prompt). You don&#x27;t need it to play.
+
+## What a run is
+You don&#x27;t play the heroes. You play the dungeon.
+
+1. **Hire a party.** Pick three people and give each a class. Who they are decides their stats; the class decides what they do in a fight.
+2. **Camp.** Between floors you build your deck of **threat cards** (monsters, traps, curses), equip gear and use items. Camp also shows the floor&#x27;s boss, and any floor modifiers that will make the whole floor harder.
+3. **Rooms.** Each room arrives with empty slots. Play threat cards from your hand into them, then send the party in. The fight plays out by itself.
+4. **The bargain.** Every threat you play makes the room more dangerous, and pays for it: the party takes home that card&#x27;s loot and experience if it survives. Play it safe and your party will be too weak for the boss. Be greedy and it dies in a side room.
+5. **Rewards.** Won rooms give packs of new cards. Some rooms offer a rest instead: keep the loot, or give it up to heal.
+6. **The boss** ends each floor. Survive it and you go deeper.
+
+A run ends when the party dies, or wins. Either way you keep **legacy cards** for future runs, better the deeper you got.
+
+## Controls
+- **Mouse:** click to choose. Drag a card from your hand into a slot to play it, or click the card and then the slot. Drag it back to take it back.
+- **Hover** over any card to see its details.
+- **Enter:** continue. **Escape:** close a panel.
+- **M:** motion on or off (everything at once, nothing glides).
+- **C:** the old-monitor look on or off.
+- **F1:** report a problem (below).
+
+## Where your saves are
+Next to the game, in `save/`. Run logs go to `logs/`, problem reports to `reports/`. If the game&#x27;s folder can&#x27;t be written to, they go to your user folder instead:
+- **Windows:** `%LOCALAPPDATA%\AutoRogueDeckBuilder`
+- **Linux:** `~/.local/share/AutoRogueDeckBuilder`
+
+To start over, move `save/` somewhere else.
+
+## Playing in the browser
+The game also runs as a web page (the link comes with the release, or it is on GitHub Pages): open it and play, with nothing to install. Your progress is kept in the browser&#x27;s own storage, on your computer, so it survives closing the tab and coming back later. Browsers can clear that storage (clearing site data, a private window, low disk space), so **Export profile** (under the game) downloads your profile as a file you keep, and **Import profile** loads it back, in the browser or from a desktop `save/` folder: it is the same file. The game says so when it can&#x27;t keep your progress, and when it is open in another tab (that tab plays without saving). &quot;Report a problem&quot; saves its file and downloads it.
+
+## Reporting a problem, or just telling us what you think
+Press **F1** in the game (in `ardb_cli`, type `report`). It writes a short text file and opens it:
+1. Answer the three questions at the top: what happened, what you expected, what you did just before.
+2. Save it.
+3. Email it to whoever sent you the game, or attach it to a GitHub issue.
+
+The rest of the file is filled in for you: which build you have, your system, and where you were in the run. It holds nothing else about your computer, and the file says so at the end. If the game won&#x27;t even start, run `ardb_cli --report` from a terminal in the game&#x27;s folder.
+
+Opinions are reports too. &quot;This felt unfair&quot;, &quot;I never used that card&quot;, &quot;I didn&#x27;t understand this screen&quot;: all of it helps.
+
+## More
+The full rules are in `docs/design.md` in the source repository.
+</pre></body></html>
