@@ -1,9 +1,17 @@
 {
-  "latest": null,
+  "latest": {
+    "tag": "v0.2.0-rc2",
+    "published": "2026-11-27T17:18:29Z"
+  },
   "stable": null,
   "preview": {
     "label": "preview/gui-tweaks@06f29b6",
     "published": "2026-11-27T16:47:29Z"
   },
-  "versions": []
+  "versions": [
+    {
+      "tag": "v0.2.0-rc2",
+      "published": "2026-11-27T17:18:29Z"
+    }
+  ]
 }
