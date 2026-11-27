@@ -6,6 +6,7 @@ Thank you for trying it. The game is early and still changing, so the reports yo
 Unpack the archive anywhere you like, then:
 - **Windows:** double-click `ardb_game.exe`. If Windows warns about an unknown publisher, choose &quot;More info&quot;, then &quot;Run anyway&quot;: the game isn&#x27;t signed.
 - **Linux:** run `./ardb_game` from the unpacked folder, or double-click it in your file manager.
+- **macOS (Apple Silicon):** the game isn&#x27;t signed, so macOS blocks it the first time. In the unpacked folder, right-click (or Control-click) `ardb_game`, choose &quot;Open&quot;, then &quot;Open&quot; again; after that a double-click works. Or, in Terminal, run `xattr -dr com.apple.quarantine` on the unpacked folder once.
 
 `ardb_cli` is the same game in a terminal, typed instead of clicked (type `help` at any prompt). You don&#x27;t need it to play.
 
@@ -32,7 +33,7 @@ A run ends when the party dies, or wins. Either way you keep **legacy cards** fo
 ## Where your saves are
 Next to the game, in `save/`. Run logs go to `logs/`, problem reports to `reports/`. If the game&#x27;s folder can&#x27;t be written to, they go to your user folder instead:
 - **Windows:** `%LOCALAPPDATA%\AutoRogueDeckBuilder`
-- **Linux:** `~/.local/share/AutoRogueDeckBuilder`
+- **Linux and macOS:** `~/.local/share/AutoRogueDeckBuilder`
 
 To start over, move `save/` somewhere else.
 
