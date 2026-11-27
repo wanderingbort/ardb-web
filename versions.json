@@ -1,14 +1,21 @@
 {
   "latest": {
-    "tag": "v0.2.0-rc3",
-    "published": "2026-11-27T18:55:52Z"
+    "tag": "v0.2.0",
+    "published": "2026-11-27T21:45:12Z"
   },
-  "stable": null,
+  "stable": {
+    "tag": "v0.2.0",
+    "published": "2026-11-27T21:45:12Z"
+  },
   "preview": {
     "label": "preview/main@79505f3",
     "published": "2026-11-27T19:33:58Z"
   },
   "versions": [
+    {
+      "tag": "v0.2.0",
+      "published": "2026-11-27T21:45:12Z"
+    },
     {
       "tag": "v0.2.0-rc3",
       "published": "2026-11-27T18:55:52Z"

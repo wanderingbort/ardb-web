@@ -1,0 +1,2709 @@
+# Adventurer cards: ready-made recruits, won from reward packs. One joins the
+# party at the end of the floor exactly as written here (person, class, level,
+# gear), if the party has room (config max_party_size). They don't outlast
+# the run.
+
+adventurers:
+  - id: thrag_guild_veteran
+    name: Thrag, Guild Veteran
+    flavor: "Has survived four parties. Does not learn names anymore."
+    person: thrag
+    class: fighter
+    level: 2
+    gear: [leather_jerkin]
+
+  - id: fennick_retired_poacher
+    name: Fennick, Retired Poacher
+    flavor: "Retired from poaching. Not from shooting."
+    person: fennick
+    class: ranger
+    level: 2
+
+  - id: wendeline_hedge_witch
+    name: Wendeline, Hedge Witch
+    flavor: "Her blessings work. Her tea does not."
+    person: wendeline
+    class: cleric
+    level: 2
+
+packs:
+  # What the Adventurers' Guild Recruitment Office pays out.
+  - id: guild_recruits
+    name: Guild Recruit
+    tier: rare
+    quantity: 1
+    distribution:
+      thrag_guild_veteran: 1
+      fennick_retired_poacher: 1
+      wendeline_hedge_witch: 1
+# Threat cards: what the player plays into room slots. slot: mob | aura | condition.
+# Cards are funny and painful ways to die. Rarity tracks the reward/risk
+# ratio (docs/design.md). Helpful cards carry drawbacks.
+#
+# Cards no pack holds (floor-generation and boss cards) never drop as loot.
+
+threat_cards:
+  # ===================== MOB CARDS =====================
+  # ---- Common: deadly, poor ----
+  - id: ogre_with_a_grudge
+    name: Ogre with a Grudge
+    rarity: common
+    slot: mob
+    flavor: "You know what you did."
+    effects:
+      - type: spawn_mob
+        mob:
+          name: Ogre with a Grudge
+          combat_style: melee
+          stats: { hp: 70, attack: 13, defense: 4, resistance: 2, speed: 6 }
+          basic_attack: club
+          xp: 60
+      - { type: reward, pack: common_loot }
+
+  - id: owlbear_mid_divorce
+    name: Owlbear Mid-Divorce
+    rarity: common
+    slot: mob
+    flavor: "She got the cave. He got the rage."
+    effects:
+      - type: spawn_mob
+        mob:
+          name: Owlbear Mid-Divorce
+          combat_style: melee
+          stats: { hp: 55, attack: 11, defense: 3, resistance: 2, speed: 12 }
+          basic_attack: maul
+          xp: 55
+      - type: weighted_one_of
+        options:
+          - { weight: 50, effect: { type: reward, pack: common_loot } }
+
+  - id: gelatinous_cube_recently_fed
+    name: Gelatinous Cube (Recently Fed)
+    rarity: common
+    slot: mob
+    flavor: "You can still see the last party's boots."
+    effects:
+      - type: spawn_mob
+        mob:
+          name: Gelatinous Cube (Recently Fed)
+          combat_style: melee
+          stats: { hp: 95, attack: 7, defense: 8, resistance: 0, speed: 3 }
+          basic_attack: engulf
+          xp: 65
+      - { type: reward, pack: common_loot }
+
+  - id: basilisk_with_reading_glasses
+    name: Basilisk with Reading Glasses
+    rarity: common
+    slot: mob
+    flavor: "Now it can petrify you from across the room."
+    effects:
+      - type: spawn_mob
+        mob:
+          name: Basilisk with Reading Glasses
+          combat_style: ranged
+          stats: { hp: 40, attack: 4, power: 10, defense: 2, resistance: 5, speed: 7 }
+          basic_attack: petrifying_glare
+          xp: 50
+      - type: weighted_one_of
+        options:
+          - { weight: 50, effect: { type: reward, pack: common_loot } }
+
+  # ---- Uncommon ----
+
+  - id: goblin_pickpockets
+    name: Goblin Pickpockets
+    rarity: uncommon
+    slot: mob
+    flavor: "Three goblins. Four wallets. Your wallet."
+    effects:
+      - type: spawn_mob
+        count: 3
+        mob:
+          name: Goblin Pickpocket
+          combat_style: melee
+          stats: { hp: 17, attack: 6, defense: 1, speed: 13 }
+          basic_attack: stab
+          xp: 18
+      - { type: reward, pack: uncommon_loot }
+
+  - id: skeleton_archers
+    name: Unionized Skeleton Archers
+    rarity: uncommon
+    slot: mob
+    flavor: "Mandatory break every fifteen arrows."
+    effects:
+      - type: spawn_mob
+        count: 2
+        mob:
+          name: Unionized Skeleton Archer
+          combat_style: ranged
+          stats: { hp: 24, attack: 10, defense: 2, resistance: 1, speed: 10 }
+          basic_attack: arrow
+          xp: 20
+      - { type: reward, pack: uncommon_loot }
+      - type: weighted_one_of
+        options:
+          - { weight: 50, effect: { type: reward, pack: uncommon_loot } }
+
+  - id: goblin_assassin
+    name: Part-Time Goblin Assassin
+    rarity: uncommon
+    slot: mob
+    flavor: "Always goes for the weakest. Bad at anything else."
+    effects:
+      - type: spawn_mob
+        mob:
+          name: Part-Time Goblin Assassin
+          combat_style: ranged
+          stats: { hp: 28, attack: 14, defense: 1, speed: 15 }
+          basic_attack: sneaky_stab
+          xp: 32
+      - { type: reward, pack: uncommon_loot }
+      - type: weighted_one_of
+        options:
+          - { weight: 50, effect: { type: reward, pack: uncommon_loot } }
+
+  # ---- Rare ----
+
+  - id: kobold_courier
+    name: Kobold Courier
+    rarity: rare
+    slot: mob
+    flavor: "Signature required. Yours will do."
+    effects:
+      - type: spawn_mob
+        mob:
+          name: Kobold Courier (Package Enclosed)
+          combat_style: melee
+          stats: { hp: 26, attack: 7, defense: 1, speed: 18 }
+          basic_attack: nibble
+          xp: 24
+      - { type: reward, pack: rare_loot }
+
+  - id: mimic_that_gave_up
+    name: Mimic That Gave Up
+    rarity: rare
+    slot: mob
+    flavor: "It is just a chest now. A chest with feelings, and teeth."
+    effects:
+      - type: spawn_mob
+        mob:
+          name: Mimic That Gave Up
+          combat_style: melee
+          stats: { hp: 80, attack: 15, defense: 9, resistance: 3, speed: 5 }
+          basic_attack: maul
+          xp: 45
+      - { type: reward, pack: rare_loot }
+      - type: weighted_one_of
+        options:
+          - { weight: 50, effect: { type: reward, pack: rare_loot } }
+
+  - id: gargoyle_between_jobs
+    name: Gargoyle Between Jobs
+    rarity: rare
+    slot: mob
+    flavor: "Technically still a statue. Technically still on the clock."
+    effects:
+      - type: spawn_mob
+        mob:
+          name: Gargoyle Between Jobs
+          combat_style: melee
+          stats: { hp: 70, attack: 14, defense: 14, resistance: 6, speed: 7 }
+          basic_attack: gargoyle_slam
+          xp: 40
+      - { type: reward, pack: rare_loot }
+
+  # ---- Epic ----
+
+  - id: slime_wearing_a_crown
+    name: Slime Wearing a Crown
+    rarity: epic
+    slot: mob
+    flavor: "The crown is real. The slime is not impressed. The slime is also eleven feet wide."
+    effects:
+      - type: spawn_mob
+        mob:
+          name: Slime Wearing a Crown
+          combat_style: melee
+          stats: { hp: 125, attack: 14, defense: 5, resistance: 3, speed: 5 }
+          basic_attack: club
+          xp: 60
+      - { type: reward, pack: epic_loot }
+
+  - id: hydra_mid_rebrand
+    name: Hydra, Mid-Rebrand
+    rarity: epic
+    slot: mob
+    flavor: "Three heads, three opinions about the new logo."
+    effects:
+      - type: spawn_mob
+        count: 3
+        mob:
+          name: Hydra Head
+          combat_style: melee
+          stats: { hp: 36, attack: 10, defense: 4, resistance: 3, speed: 10 }
+          basic_attack: maul
+          xp: 40
+      - { type: reward, pack: epic_loot }
+
+  - id: lich_on_probation
+    name: Lich on Probation
+    rarity: epic
+    slot: mob
+    flavor: "One more incident and the Guild takes his phylactery away."
+    effects:
+      - type: spawn_mob
+        mob:
+          name: Lich on Probation
+          combat_style: ranged
+          stats: { hp: 70, mana: 40, power: 16, defense: 4, resistance: 12, speed: 9 }
+          abilities: [grave_chill]
+          basic_attack: withering_stare
+          xp: 70
+      - { type: reward, pack: epic_loot }
+
+  # ---- Legendary: rich; only the rarest of them is harmless ----
+
+  - id: duckling_with_treasury_key
+    name: Duckling with the Treasury Key
+    rarity: legendary
+    slot: mob
+    flavor: "Nobody knows how it got the key. Nobody asks."
+    effects:
+      - type: spawn_mob
+        mob:
+          name: Duckling with the Treasury Key
+          combat_style: melee
+          stats: { hp: 6, attack: 1, speed: 20 }
+          basic_attack: nibble
+          xp: 10
+      - { type: reward, pack: legendary_loot }
+
+  - id: bard_who_owes_you_money
+    name: Bard Who Owes You Money
+    rarity: legendary
+    slot: mob
+    flavor: "He has been 'between gigs' for six years. The ballad about it is eleven verses."
+    effects:
+      - type: spawn_mob
+        mob:
+          name: Bard Who Owes You Money
+          combat_style: ranged
+          stats: { hp: 60, stamina: 20, power: 16, resistance: 8, speed: 9 }
+          stamina_regen_per_turn: 3
+          abilities: [ballad_of_debt]
+          basic_attack: flail_about
+          xp: 40
+      - { type: reward, pack: legendary_loot }
+      # He pays back what he owes in whatever he has on him.
+      - type: one_of
+        effects:
+          - { type: reward, pack: rare_loot }
+          - { type: reward, pack: uncommon_loot }
+
+  - id: dragon_doing_its_taxes
+    name: Dragon Doing Its Own Taxes
+    rarity: legendary
+    slot: mob
+    flavor: "Do NOT ask what it is claiming as a dependent."
+    effects:
+      - type: spawn_mob
+        mob:
+          name: Dragon Doing Its Own Taxes
+          combat_style: ranged
+          stats: { hp: 120, mana: 40, attack: 10, power: 10, defense: 8, resistance: 7, speed: 8 }
+          mana_harvest: 0
+          abilities: [audit_breath]
+          basic_attack: maul
+          xp: 140
+      - { type: reward, pack: legendary_loot }
+      - { type: reward, pack: legendary_loot }
+
+  - id: reaper_temp_agency
+    name: Reaper (Temp Agency)
+    rarity: legendary
+    slot: mob
+    flavor: "Sent over for one soul. Not told whose."
+    effects:
+      - type: spawn_mob
+        mob:
+          name: Reaper (Temp Agency)
+          combat_style: melee
+          stats: { hp: 80, stamina: 30, attack: 13, defense: 7, resistance: 14, speed: 13 }
+          stamina_regen_per_turn: 2
+          abilities: [overdue_notice]
+          basic_attack: stab
+          xp: 90
+      - { type: reward, pack: legendary_loot }
+
+  # ===================== AURA CARDS (whole room) =====================
+
+  - id: ominous_fog
+    name: Ominous Fog
+    rarity: common
+    slot: aura
+    flavor: "Everything in it feels braver. Nothing in it is you."
+    effects:
+      - { type: stat_modifier, affects: enemies, stat: attack, percent: 25 }
+      - { type: reward, pack: common_loot }
+      - type: weighted_one_of
+        options:
+          - { weight: 50, effect: { type: reward, pack: common_loot } }
+
+  - id: poison_gas_leak
+    name: Poison Gas Leak
+    rarity: common
+    slot: aura
+    flavor: "Smells like victory. Victory smells terrible."
+    effects:
+      - { type: periodic_damage, affects: everyone, amount: 3, every_ticks: 70 }
+      - { type: xp_multiplier, percent: 60 }
+      - { type: reward, pack: common_loot }
+
+  - id: inspirational_bard
+    name: Inspirational Bard
+    rarity: uncommon
+    slot: aura
+    flavor: "Plays one song. Very loudly. Forever."
+    effects:
+      - { type: stat_modifier, affects: party, stat: attack, percent: 20 }
+      - { type: replace_reward, pack: common_loot }
+
+  - id: war_drums
+    name: War Drums
+    rarity: rare
+    slot: aura
+    flavor: "Somebody in the next room has a drum kit and a grudge."
+    effects:
+      - { type: stat_modifier, affects: enemies, stat: attack, percent: 40 }
+      - { type: stat_modifier, affects: enemies, stat: speed, percent: 25 }
+      - { type: xp_multiplier, percent: 40 }
+      - { type: reward, pack: rare_loot }
+
+  - id: eclipse_over_the_dungeon
+    name: Eclipse Over the Dungeon
+    rarity: epic
+    slot: aura
+    flavor: "Technically it is only a very large lampshade."
+    effects:
+      - { type: stat_modifier, affects: enemies, stat: attack, percent: 50 }
+      - { type: stat_modifier, affects: enemies, stat: speed, percent: 30 }
+      - { type: stat_modifier, affects: party, stat: resistance, percent: -40 }
+      - { type: xp_multiplier, percent: 75 }
+      - { type: reward, pack: epic_loot }
+
+  - id: armored_persons_convention
+    name: Convention of Armoured Persons
+    rarity: uncommon
+    slot: aura
+    flavor: "Eleven suits of armour, one buffet, no questions about the buffet."
+    effects:
+      - { type: stat_modifier, affects: party, stat: defense, percent: 100 }
+      - { type: replace_reward, pack: common_loot }
+
+  - id: napkin_ward
+    name: Ward Scribbled on a Napkin
+    rarity: uncommon
+    slot: aura
+    flavor: "It is not a good ward. It is a ward."
+    effects:
+      - { type: stat_modifier, affects: party, stat: resistance, percent: 100 }
+      - { type: replace_reward, pack: common_loot }
+
+  - id: fog_of_indecision
+    name: Fog of Indecision
+    rarity: rare
+    slot: aura
+    flavor: "Nobody can decide whether to attack. Nobody can decide to leave."
+    effects:
+      - { type: stat_modifier, affects: enemies, stat: attack, percent: -25 }
+      - { type: stat_modifier, affects: enemies, stat: defense, percent: -25 }
+      - { type: replace_reward, pack: uncommon_loot }
+
+  - id: hall_of_mirrors
+    name: Hall of Mirrors
+    rarity: epic
+    slot: aura
+    flavor: "The monsters keep attacking their reflections. So do you."
+    effects:
+      - { type: stat_modifier, affects: enemies, stat: attack, percent: -30 }
+      - { type: stat_modifier, affects: party, stat: speed, percent: -20 }
+      - { type: xp_multiplier, percent: 50 }
+      - { type: reward, pack: rare_loot }
+
+  - id: divine_intervention
+    name: Divine Intervention
+    rarity: legendary
+    slot: aura
+    flavor: "A god owes you a favor. The god would like it settled in small bills."
+    effects:
+      - { type: stat_modifier, affects: party, stat: defense, percent: 60 }
+      - { type: stat_modifier, affects: party, stat: resistance, percent: 60 }
+      - { type: replace_reward, pack: common_loot }
+
+  # ===================== CONDITION CARDS (one wave) =====================
+
+  - id: slippery_floor
+    name: Slippery Floor
+    rarity: common
+    slot: condition
+    flavor: "Someone mopped. Someone always mops."
+    effects:
+      - { type: stat_modifier, affects: party, stat: speed, percent: -35 }
+      - { type: instant_damage, affects: party, amount: 6, damage_type: physical }
+      - { type: reward, pack: common_loot }
+
+  - id: falling_piano
+    name: Falling Piano
+    rarity: common
+    slot: condition
+    flavor: "Why is there a piano? Why is there a ceiling? Why is it falling on everybody?"
+    effects:
+      - { type: instant_damage, affects: everyone, amount: 12, damage_type: true }
+      - { type: reward, pack: uncommon_loot }
+      - type: weighted_one_of
+        options:
+          - { weight: 50, effect: { type: reward, pack: uncommon_loot } }
+
+  - id: spike_pit
+    name: Spike Pit
+    rarity: common
+    slot: condition
+    flavor: "A classic for a reason. The reason is that it works on everyone."
+    effects:
+      - { type: instant_damage, affects: everyone, amount: 14, damage_type: physical }
+      - { type: reward, pack: uncommon_loot }
+
+  - id: union_lunch_break
+    name: Monster Union Lunch Break
+    rarity: uncommon
+    slot: condition
+    flavor: "They are legally required to move slower."
+    effects:
+      - { type: stat_modifier, affects: enemies, stat: speed, percent: -35 }
+      - { type: replace_reward, pack: common_loot }
+
+  - id: flooded_floor
+    name: Flooded Floor
+    rarity: uncommon
+    slot: condition
+    flavor: "Ankle-deep and rising. The mops have all given notice."
+    effects:
+      - { type: stat_modifier, affects: party, stat: speed, percent: -30 }
+      - { type: periodic_damage, affects: everyone, amount: 3, every_ticks: 60 }
+      - { type: xp_multiplier, percent: 30 }
+      - { type: reward, pack: uncommon_loot }
+
+  - id: ambush
+    name: Ambush!
+    rarity: rare
+    slot: condition
+    flavor: "Surprise. This is the second one today. The first was a birthday."
+    effects:
+      - { type: instant_damage, affects: party, amount: 12, damage_type: physical }
+      - { type: stat_modifier, affects: enemies, stat: speed, percent: 30 }
+      - { type: stat_modifier, affects: enemies, stat: attack, percent: 20 }
+      - { type: xp_multiplier, percent: 50 }
+      - { type: reward, pack: rare_loot }
+
+  - id: cursed_idol
+    name: Cursed Idol
+    rarity: epic
+    slot: condition
+    flavor: "It is the ugliest thing in the room. It knows."
+    effects:
+      - { type: stat_modifier, affects: party, stat: defense, percent: -40 }
+      - { type: stat_modifier, affects: party, stat: resistance, percent: -40 }
+      - { type: xp_multiplier, percent: 100 }
+      - { type: reward, pack: epic_loot }
+
+  - id: caffeine_dispenser
+    name: Caffeine Dispenser
+    rarity: rare
+    slot: condition
+    flavor: "Take one. Take a second one. You are already taking a third."
+    effects:
+      - { type: stat_modifier, affects: party, stat: speed, percent: 30 }
+      - { type: stat_modifier, affects: party, stat: defense, percent: -15 }
+
+  - id: snack_break
+    name: Snack Break
+    rarity: rare
+    slot: condition
+    flavor: "Someone left a sandwich. It is probably fine."
+    effects:
+      - { type: instant_heal, affects: party, amount: 18 }
+      - { type: xp_multiplier, percent: -25 }
+
+  # ===================== FLOOR-GENERATION ONLY =====================
+
+  - id: rat_swarm
+    name: Rat Swarm
+    rarity: common
+    slot: mob
+    effects:
+      - type: spawn_mob
+        count: 3
+        mob:
+          name: Dungeon Rat
+          combat_style: melee
+          stats: { hp: 8, attack: 4, speed: 14 }
+          basic_attack: nibble
+          xp: 8
+
+  - id: giant_centipede
+    name: Giant Centipede
+    rarity: common
+    slot: mob
+    effects:
+      - type: spawn_mob
+        mob:
+          name: Giant Centipede (Wearing Socks)
+          combat_style: melee
+          stats: { hp: 26, attack: 7, defense: 2, speed: 11 }
+          basic_attack: stab
+          xp: 24
+
+  - id: guard_post_goblins
+    name: Guard Post Goblins
+    rarity: common
+    slot: mob
+    effects:
+      - type: spawn_mob
+        count: 3
+        mob:
+          name: Goblin Pickpocket
+          combat_style: melee
+          stats: { hp: 14, attack: 5, defense: 1, speed: 13 }
+          basic_attack: stab
+          xp: 15
+
+  - id: orc_patrol
+    name: Orc Patrol
+    rarity: common
+    slot: mob
+    effects:
+      - type: spawn_mob
+        count: 2
+        mob:
+          name: Orc on Patrol
+          combat_style: melee
+          stats: { hp: 38, attack: 10, defense: 3, resistance: 1, speed: 9 }
+          basic_attack: club
+          xp: 30
+
+  - id: skeleton_choir
+    name: Skeleton Choir
+    rarity: common
+    slot: mob
+    effects:
+      - type: spawn_mob
+        count: 4
+        mob:
+          name: Skeleton Chorister
+          combat_style: ranged
+          stats: { hp: 16, attack: 6, power: 6, defense: 1, resistance: 4, speed: 11 }
+          basic_attack: withering_stare
+          xp: 18
+
+  - id: dripping_ceiling
+    name: Dripping Ceiling
+    rarity: common
+    slot: condition
+    effects:
+      - { type: periodic_damage, affects: everyone, amount: 2, every_ticks: 90 }
+
+  - id: mimic_family_reunion
+    name: Mimic Family Reunion
+    rarity: rare
+    slot: mob
+    flavor: "Three chests, one lease, and a lot of unresolved feelings about the attic."
+    effects:
+      - type: spawn_mob
+        count: 3
+        mob:
+          name: Mimic (Family Member)
+          combat_style: melee
+          stats: { hp: 45, attack: 11, defense: 7, resistance: 3, speed: 5 }
+          basic_attack: maul
+          xp: 30
+      - { type: reward, pack: rare_loot }
+      - { type: reward, pack: rare_loot }
+      - { type: reward, pack: rare_loot }
+
+  - id: lottery_goblin
+    name: Goblin Selling Raffle Tickets
+    rarity: uncommon
+    slot: mob
+    flavor: "Every ticket wins. Every prize is 'a chance'."
+    effects:
+      - type: spawn_mob
+        mob:
+          name: Goblin Selling Raffle Tickets
+          combat_style: melee
+          stats: { hp: 16, attack: 5, defense: 1, speed: 24 }
+          basic_attack: stab
+          xp: 14
+      - { type: reward, pack: common_loot }
+      - type: weighted_one_of
+        options:
+          - { weight: 4, effect: { type: reward, pack: legendary_loot } }
+          - { weight: 10, effect: { type: reward, pack: epic_loot } }
+          - { weight: 26, effect: { type: reward, pack: rare_loot } }
+
+  - id: midas_touch
+    name: The Midas Touch
+    rarity: epic
+    slot: aura
+    flavor: "Everything in the room turns to gold. The room's occupants turn to extremely annoyed."
+    effects:
+      - { type: stat_modifier, affects: enemies, stat: attack, percent: 50 }
+      - { type: stat_modifier, affects: enemies, stat: speed, percent: 25 }
+      - { type: replace_reward, pack: legendary_loot }
+
+  - id: wishing_well
+    name: Wishing Well (Coins Required)
+    rarity: rare
+    slot: condition
+    flavor: "Toss in something you love. It does not have to be a coin."
+    effects:
+      - { type: instant_damage, affects: party, amount: 8, damage_type: true }
+      - type: weighted_one_of
+        options:
+          - { weight: 8, effect: { type: reward, pack: legendary_loot } }
+          - { weight: 20, effect: { type: reward, pack: epic_loot } }
+          - { weight: 35, effect: { type: reward, pack: rare_loot } }
+
+  - id: fence_who_asks_no_questions
+    name: Fence Who Asks No Questions
+    rarity: uncommon
+    slot: condition
+    flavor: "Whatever you are carrying, he will give you a fair price. In potions."
+    effects:
+      - { type: replace_reward, pack: sure_things }
+      - { type: xp_multiplier, percent: 25 }
+
+  # ---- Boss cards (always in a locked slot of a boss room) ----
+
+  # ===================== BOSS CARDS AND THEIR HELPERS (record 5, scripts/roster.py) =====================
+  - id: rat_court
+    name: The Rat Court
+    rarity: common
+    slot: mob
+    effects:
+      - type: spawn_mob
+        count: 5
+        mob:
+          name: Courtier Rat
+          combat_style: melee
+          stats: { hp: 5, attack: 3, speed: 14 }
+          basic_attack: nibble
+          xp: 4
+
+  - id: boss_rat_king
+    name: The Rat King
+    rarity: rare
+    slot: mob
+    effects:
+      - type: spawn_mob
+        mob:
+          name: The Rat King, First of His Name
+          combat_style: melee
+          stats: { hp: 60, stamina: 30, attack: 7, defense: 4, resistance: 2, speed: 9 }
+          stamina_regen_per_turn: 3
+          abilities: [tail_whip]
+          basic_attack: nibble
+          xp: 72
+      - { type: reward, pack: rare_loot }
+      - type: weighted_one_of
+        options:
+          - { weight: 50, effect: { type: reward, pack: uncommon_loot } }
+
+  - id: gruk_safety_officers
+    name: Goblin Safety Officers
+    rarity: common
+    slot: mob
+    effects:
+      - type: spawn_mob
+        count: 2
+        mob:
+          name: Goblin Safety Officer
+          combat_style: ranged
+          stats: { hp: 14, attack: 7, defense: 2, resistance: 2, speed: 12 }
+          basic_attack: arrow
+          xp: 14
+
+  - id: boss_gruk
+    name: Gruk, Foreman
+    rarity: rare
+    slot: mob
+    effects:
+      - type: spawn_mob
+        mob:
+          name: Gruk, Foreman (Safety Not Guaranteed)
+          combat_style: melee
+          stats: { hp: 103, stamina: 30, attack: 9, defense: 6, resistance: 2, speed: 8 }
+          stamina_regen_per_turn: 3
+          abilities: [team_building]
+          basic_attack: club
+          xp: 88
+      - { type: reward, pack: rare_loot }
+      - type: weighted_one_of
+        options:
+          - { weight: 50, effect: { type: reward, pack: uncommon_loot } }
+
+  - id: hoa_residents
+    name: Mushroom Residents
+    rarity: common
+    slot: mob
+    effects:
+      - type: spawn_mob
+        count: 3
+        mob:
+          name: Mushroom Resident
+          combat_style: melee
+          stats: { hp: 18, attack: 6, defense: 1, speed: 8 }
+          basic_attack: stab
+          xp: 13
+
+  - id: boss_spore_mother
+    name: The Spore Mother, HOA President
+    rarity: rare
+    slot: mob
+    effects:
+      - type: spawn_mob
+        mob:
+          name: The Spore Mother, HOA President
+          combat_style: ranged
+          stats: { hp: 133, mana: 48, power: 9, defense: 2, resistance: 5, speed: 9 }
+          abilities: [spore_burst]
+          basic_attack: withering_stare
+          xp: 171
+      - { type: reward, pack: rare_loot }
+      - { type: reward, pack: uncommon_loot }
+
+  - id: boss_hill_giants_mom
+    name: The Hill Giant's Mom
+    rarity: epic
+    slot: mob
+    effects:
+      - type: spawn_mob
+        mob:
+          name: The Hill Giant's Mom
+          combat_style: melee
+          stats: { hp: 174, stamina: 32, attack: 11, defense: 4, resistance: 2, speed: 6 }
+          stamina_regen_per_turn: 3
+          abilities: [rolling_pin_sweep]
+          basic_attack: club
+          xp: 191
+      - { type: reward, pack: rare_loot }
+      - { type: reward, pack: uncommon_loot }
+
+  - id: junior_auditors
+    name: Junior Auditors
+    rarity: common
+    slot: mob
+    effects:
+      - type: spawn_mob
+        count: 2
+        mob:
+          name: Junior Auditor
+          combat_style: ranged
+          stats: { hp: 25, attack: 8, defense: 1, speed: 16 }
+          basic_attack: sneaky_stab
+          xp: 33
+
+  - id: boss_tax_collector
+    name: The Goblin Revenue Collector
+    rarity: rare
+    slot: mob
+    effects:
+      - type: spawn_mob
+        mob:
+          name: The Goblin Revenue Collector
+          combat_style: melee
+          stats: { hp: 181, stamina: 27, attack: 10, defense: 2, resistance: 2, speed: 13 }
+          stamina_regen_per_turn: 3
+          abilities: [overdue_notice]
+          basic_attack: stab
+          xp: 292
+      - { type: reward, pack: rare_loot }
+      - { type: reward, pack: rare_loot }
+
+  - id: book_club_skeletons
+    name: Book Club Skeletons
+    rarity: common
+    slot: mob
+    effects:
+      - type: spawn_mob
+        count: 3
+        mob:
+          name: Skeleton Reading Group Member
+          combat_style: melee
+          stats: { hp: 34, attack: 10, defense: 2, resistance: 2, speed: 9 }
+          basic_attack: stab
+          xp: 32
+
+  - id: boss_necromancer
+    name: The Necromancer Who Is Hosting
+    rarity: epic
+    slot: mob
+    effects:
+      - type: spawn_mob
+        mob:
+          name: The Necromancer Who Is Hosting
+          combat_style: ranged
+          stats: { hp: 182, mana: 40, power: 14, defense: 2, resistance: 10, speed: 9 }
+          abilities: [bone_storm, grave_chill]
+          basic_attack: withering_stare
+          xp: 420
+      - { type: reward, pack: rare_loot }
+      - { type: reward, pack: rare_loot }
+
+  - id: load_bearing_statues
+    name: Load-Bearing Statues
+    rarity: common
+    slot: mob
+    effects:
+      - type: spawn_mob
+        count: 2
+        mob:
+          name: Load-Bearing Statue
+          combat_style: melee
+          stats: { hp: 33, attack: 5, defense: 9, resistance: 2, speed: 4 }
+          basic_attack: gargoyle_slam
+          xp: 26
+
+  - id: boss_gargoyle_steward
+    name: The Gargoyle Facilities Steward
+    rarity: rare
+    slot: mob
+    effects:
+      - type: spawn_mob
+        mob:
+          name: The Gargoyle Facilities Steward
+          combat_style: melee
+          stats: { hp: 132, attack: 9, defense: 11, resistance: 2, speed: 6 }
+          basic_attack: gargoyle_slam
+          xp: 264
+      - { type: reward, pack: epic_loot }
+      - { type: reward, pack: rare_loot }
+
+  - id: express_couriers
+    name: Express Couriers
+    rarity: common
+    slot: mob
+    effects:
+      - type: spawn_mob
+        count: 4
+        mob:
+          name: Kobold Courier (Package Enclosed)
+          combat_style: melee
+          stats: { hp: 13, attack: 5, defense: 1, speed: 18 }
+          basic_attack: nibble
+          xp: 25
+
+  - id: boss_pony_express
+    name: The Kobold Express (Overnight)
+    rarity: rare
+    slot: mob
+    effects:
+      - type: spawn_mob
+        mob:
+          name: The Kobold Express (Overnight)
+          combat_style: melee
+          stats: { hp: 77, stamina: 17, attack: 7, defense: 1, resistance: 1, speed: 26 }
+          stamina_regen_per_turn: 3
+          abilities: [parcel_barrage]
+          basic_attack: stab
+          xp: 253
+      - { type: reward, pack: epic_loot }
+      - { type: reward, pack: rare_loot }
+
+  - id: skeleton_interns
+    name: Skeleton Interns
+    rarity: common
+    slot: mob
+    effects:
+      - type: spawn_mob
+        count: 3
+        mob:
+          name: Skeleton Intern
+          combat_style: melee
+          stats: { hp: 34, attack: 8, defense: 1, resistance: 3, speed: 9 }
+          basic_attack: stab
+          xp: 43
+
+  - id: boss_lich_probation
+    name: The Lich (Probationary Period)
+    rarity: epic
+    slot: mob
+    effects:
+      - type: spawn_mob
+        mob:
+          name: The Lich (Probationary Period)
+          combat_style: ranged
+          stats: { hp: 246, mana: 38, power: 14, defense: 2, resistance: 12, speed: 9 }
+          mana_harvest: 5
+          abilities: [ritual_mend, grave_chill]
+          basic_attack: withering_stare
+          xp: 684
+      - { type: reward, pack: epic_loot }
+      - { type: reward, pack: epic_loot }
+
+  - id: mimic_tenants
+    name: Mimic Tenants
+    rarity: common
+    slot: mob
+    effects:
+      - type: spawn_mob
+        count: 3
+        mob:
+          name: Mimic Tenant
+          combat_style: melee
+          stats: { hp: 36, attack: 7, defense: 4, resistance: 2, speed: 5 }
+          basic_attack: maul
+          xp: 42
+
+  - id: boss_mimic_landlord
+    name: The Mimic Landlord
+    rarity: epic
+    slot: mob
+    effects:
+      - type: spawn_mob
+        mob:
+          name: The Mimic Landlord (Rent Is Due)
+          combat_style: melee
+          stats: { hp: 246, stamina: 19, attack: 11, defense: 6, resistance: 2, speed: 5 }
+          stamina_regen_per_turn: 3
+          abilities: [eviction_slam]
+          basic_attack: maul
+          xp: 476
+      - { type: reward, pack: epic_loot }
+      - { type: reward, pack: epic_loot }
+
+  - id: boss_dracolich
+    name: Dracolich on a Diet
+    rarity: legendary
+    slot: mob
+    effects:
+      - type: spawn_mob
+        mob:
+          name: Dracolich on a Diet
+          combat_style: ranged
+          stats: { hp: 365, mana: 25, attack: 8, power: 10, defense: 4, resistance: 5, speed: 8 }
+          mana_harvest: 8
+          abilities: [cold_breath]
+          basic_attack: maul
+          xp: 1179
+      - { type: reward, pack: legendary_loot }
+      - { type: reward, pack: rare_loot }
+
+  - id: boss_hydra
+    name: The Hydra Board of Directors
+    rarity: legendary
+    slot: mob
+    effects:
+      - type: spawn_mob
+        count: 4
+        mob:
+          name: Hydra Head (Voting Member)
+          combat_style: melee
+          stats: { hp: 63, attack: 7, defense: 2, resistance: 2, speed: 10 }
+          basic_attack: maul
+          xp: 291
+      - { type: reward, pack: legendary_loot }
+      - { type: reward, pack: rare_loot }
+
+  - id: temp_reapers
+    name: Temp Reapers
+    rarity: common
+    slot: mob
+    effects:
+      - type: spawn_mob
+        count: 2
+        mob:
+          name: Temp Reaper
+          combat_style: melee
+          stats: { hp: 46, attack: 8, defense: 2, resistance: 4, speed: 12 }
+          basic_attack: stab
+          xp: 78
+
+  - id: boss_reaper_director
+    name: The Reaper Temp Agency Regional Director
+    rarity: legendary
+    slot: mob
+    effects:
+      - type: spawn_mob
+        mob:
+          name: The Regional Director (Reaper Temp Agency)
+          combat_style: melee
+          stats: { hp: 263, stamina: 22, attack: 10, defense: 4, resistance: 7, speed: 13 }
+          stamina_regen_per_turn: 3
+          abilities: [royal_decree, overdue_notice]
+          basic_attack: club
+          xp: 939
+      - { type: reward, pack: legendary_loot }
+      - { type: reward, pack: epic_loot }
+
+  - id: compliance_ogres
+    name: Compliance Ogres
+    rarity: common
+    slot: mob
+    effects:
+      - type: spawn_mob
+        count: 2
+        mob:
+          name: Compliance Ogre
+          combat_style: melee
+          stats: { hp: 87, attack: 10, defense: 3, resistance: 1, speed: 6 }
+          basic_attack: club
+          xp: 89
+
+  - id: executive_assistants
+    name: Executive Assistants
+    rarity: common
+    slot: mob
+    effects:
+      - type: spawn_mob
+        count: 3
+        mob:
+          name: Executive Assistant
+          combat_style: ranged
+          stats: { hp: 39, power: 8, defense: 1, resistance: 3, speed: 11 }
+          basic_attack: withering_stare
+          xp: 79
+
+  - id: boss_dungeon_management
+    name: The Dungeon's Owner-Operator
+    rarity: legendary
+    slot: mob
+    effects:
+      - type: spawn_mob
+        mob:
+          name: The Dungeon's Owner-Operator
+          combat_style: melee
+          stats: { hp: 329, mana: 22, stamina: 15, attack: 10, power: 7, defense: 4, resistance: 4, speed: 9 }
+          stamina_regen_per_turn: 3
+          abilities: [audit_breath, rolling_pin_sweep]
+          basic_attack: club
+          xp: 1380
+      - { type: reward, pack: legendary_loot }
+      - { type: reward, pack: epic_loot }
+
+  - id: animated_armour_pair
+    name: Animated Armour
+    rarity: common
+    slot: mob
+    effects:
+      - type: spawn_mob
+        count: 2
+        mob:
+          name: Animated Armour
+          combat_style: melee
+          stats: { hp: 47, attack: 8, defense: 7, resistance: 2, speed: 6 }
+          basic_attack: gargoyle_slam
+          xp: 40
+
+  - id: troll_at_the_toll
+    name: Troll at the Toll
+    rarity: common
+    slot: mob
+    effects:
+      - type: spawn_mob
+        mob:
+          name: Troll (Collecting)
+          combat_style: melee
+          stats: { hp: 122, attack: 9, defense: 3, resistance: 2, speed: 7 }
+          basic_attack: club
+          xp: 90
+
+  - id: library_wizards
+    name: Wizard Librarians
+    rarity: common
+    slot: mob
+    effects:
+      - type: spawn_mob
+        count: 2
+        mob:
+          name: Wizard Librarian
+          combat_style: ranged
+          stats: { hp: 31, mana: 22, power: 8, defense: 1, resistance: 4, speed: 10 }
+          abilities: [grave_chill]
+          basic_attack: withering_stare
+          xp: 45
+
+  - id: parking_wyrmling
+    name: Parking Wyrmling
+    rarity: common
+    slot: mob
+    effects:
+      - type: spawn_mob
+        mob:
+          name: Wyrmling (Permit Holder)
+          combat_style: ranged
+          stats: { hp: 124, mana: 29, attack: 6, power: 7, defense: 4, resistance: 3, speed: 8 }
+          mana_harvest: 6
+          abilities: [cold_breath]
+          basic_attack: maul
+          xp: 150
+
+# Class cards and every ability (adventurer, mob and gear abilities).
+#
+# A class is what an adventurer does: abilities, combat style, and how they
+# regain mana and stamina. Who they are (stats and growth) is their person
+# card (people.yaml). Any person can take any class.
+#
+# Ability selection each turn: the unit tries its `abilities` in order and uses
+# the first one it can afford that has a target; otherwise its basic_attack.
+#
+# scaling multiplies attack (physical damage) or power (magical damage, heals).
+#
+# cooldown: none | per_wave | per_room | per_floor | per_run ("once per ...").
+# Stamina heals should always have a cooldown: see docs/balancing-rules.md.
+
+abilities:
+  # ---- Adventurer basics ----
+  - id: strike
+    name: Strike
+    verb: whacks
+    range: melee
+    base_amount: 2
+    scaling: 1.0
+
+  - id: shoot
+    name: Shoot
+    verb: shoots
+    range: ranged
+    base_amount: 1
+    scaling: 0.9
+
+  - id: bonk
+    name: Holy Bonk
+    verb: bonks
+    range: melee
+    base_amount: 1
+    scaling: 1.0
+
+  # ---- Adventurer specials ----
+  - id: cleave
+    name: Cleave
+    verb: cleaves through
+    range: melee
+    targeting: all
+    base_amount: 1
+    scaling: 0.7
+    stamina_cost: 12
+
+  - id: shield_bash
+    name: Shield Bash
+    verb: shield-bashes
+    range: melee
+    base_amount: 4
+    scaling: 1.2
+    stamina_cost: 6
+
+  - id: aimed_shot
+    name: Aimed Shot
+    verb: carefully shoots
+    range: ranged
+    targeting: lowest_hp
+    base_amount: 3
+    scaling: 1.5
+    stamina_cost: 8
+
+  - id: mend
+    name: Mend
+    verb: mends
+    kind: heal
+    targeting: lowest_hp
+    base_amount: 4
+    scaling: 1.2
+    mana_cost: 8
+    use_when_ally_below_percent: 55
+
+  - id: smite
+    name: Smite
+    verb: smites
+    range: ranged
+    damage_type: magical
+    base_amount: 3
+    scaling: 1.3
+    mana_cost: 6
+
+  - id: rally
+    name: Rally
+    verb: rallies
+    kind: heal
+    targeting: lowest_hp
+    base_amount: 8
+    scaling: 0.5
+    stamina_cost: 10
+    use_when_ally_below_percent: 40
+    cooldown: per_room
+
+  # ---- Mob attacks ----
+  - id: club
+    name: Club
+    verb: clubs
+    range: melee
+    base_amount: 4
+    scaling: 1.0
+
+  - id: maul
+    name: Maul
+    verb: mauls
+    range: melee
+    base_amount: 2
+    scaling: 1.0
+
+  - id: engulf
+    name: Engulf
+    verb: engulfs
+    range: melee
+    base_amount: 3
+    scaling: 1.0
+
+  - id: petrifying_glare
+    name: Petrifying Glare
+    verb: glares at
+    range: ranged
+    damage_type: magical
+    base_amount: 4
+    scaling: 1.0
+
+  - id: stab
+    name: Stab
+    verb: stabs
+    range: melee
+    base_amount: 1
+    scaling: 1.0
+
+  - id: arrow
+    name: Arrow
+    verb: shoots
+    range: ranged
+    base_amount: 1
+    scaling: 1.0
+
+  - id: sneaky_stab
+    name: Sneaky Stab
+    verb: sneaks up on
+    range: ranged       # ranged reach: assassins can hit ranged adventurers while melee ones live
+    targeting: lowest_hp
+    base_amount: 2
+    scaling: 1.0
+
+  - id: nibble
+    name: Nibble
+    verb: nibbles
+    range: melee
+    base_amount: 1
+    scaling: 1.0
+
+  - id: flail_about
+    name: Flail About
+    verb: flails at
+    range: melee
+    base_amount: 0
+    scaling: 1.0
+
+  - id: tail_whip
+    name: Tail Whip
+    verb: tail-whips
+    range: melee
+    targeting: all
+    base_amount: 2
+    scaling: 0.7
+    stamina_cost: 10
+
+  - id: rolling_pin_sweep
+    name: Rolling Pin Sweep
+    verb: sweeps
+    range: melee
+    targeting: all
+    base_amount: 3
+    scaling: 0.8
+    stamina_cost: 12
+
+  - id: gargoyle_slam
+    name: Gargoyle Slam
+    verb: slams
+    range: melee
+    base_amount: 3
+    scaling: 1.0
+
+  - id: withering_stare
+    name: Withering Stare
+    verb: stares withering holes in
+    range: ranged
+    damage_type: magical
+    base_amount: 3
+    scaling: 0.6
+
+  - id: grave_chill
+    name: Grave Chill
+    verb: chills
+    range: ranged
+    damage_type: magical
+    targeting: lowest_hp
+    base_amount: 6
+    scaling: 1.1
+    mana_cost: 10
+
+  - id: ballad_of_debt
+    name: Ballad of Debt
+    verb: performs the ballad of debt at
+    range: ranged
+    damage_type: magical
+    targeting: all
+    base_amount: 3
+    scaling: 0.8
+    stamina_cost: 15
+
+  - id: audit_breath
+    name: Audit Breath
+    verb: breathes flame on
+    range: ranged
+    damage_type: magical
+    targeting: all
+    base_amount: 6
+    scaling: 0.9
+    mana_cost: 20
+
+  - id: overdue_notice
+    name: Overdue Notice
+    verb: serves an overdue notice to
+    range: ranged
+    damage_type: true
+    targeting: lowest_hp
+    base_amount: 8
+    scaling: 0.8
+    stamina_cost: 20
+
+  - id: team_building
+    name: Team-Building Exercise
+    verb: forces a team-building exercise on
+    range: melee
+    targeting: all
+    base_amount: 3
+    scaling: 0.7
+    stamina_cost: 14
+
+  - id: bone_storm
+    name: Bone Storm
+    verb: summons a bone storm around
+    range: ranged
+    damage_type: magical
+    targeting: all
+    base_amount: 5
+    scaling: 0.7
+    mana_cost: 18
+
+  - id: royal_decree
+    name: Royal Decree
+    verb: decrees the end of
+    range: ranged
+    damage_type: true
+    targeting: all
+    base_amount: 6
+    scaling: 0.6
+    stamina_cost: 18
+    cooldown: per_wave
+
+  - id: cold_breath
+    name: Cold Breath
+    verb: breathes frost on
+    range: ranged
+    targeting: all
+    damage_type: magical
+    base_amount: 5
+    scaling: 0.8
+    mana_cost: 15
+
+  # ---- Boss abilities of record 5 ----
+  - id: spore_burst
+    name: Spore Burst
+    verb: bursts spores over
+    range: ranged
+    damage_type: magical
+    targeting: all
+    base_amount: 3
+    scaling: 0.6
+    mana_cost: 12
+
+  - id: ritual_mend
+    name: Ritual Mend
+    verb: mends
+    kind: heal
+    targeting: lowest_hp
+    base_amount: 14
+    scaling: 0.8
+    mana_cost: 20
+    use_when_ally_below_percent: 60
+
+  - id: parcel_barrage
+    name: Parcel Barrage
+    verb: hurls parcels at
+    range: melee
+    targeting: all
+    base_amount: 1
+    scaling: 0.5
+    stamina_cost: 10
+
+  - id: eviction_slam
+    name: Eviction Slam
+    verb: serves an eviction to
+    range: melee
+    targeting: all
+    base_amount: 4
+    scaling: 0.7
+    stamina_cost: 14
+
+classes:
+  - id: fighter
+    name: Fighter
+    combat_style: melee
+    stamina_regen_per_room: { base: 12, per_level: 1 }
+    stamina_regen_per_turn: { base: 2, per_level: 0.25 }
+    abilities: [cleave, shield_bash]
+    basic_attack: strike
+
+  - id: ranger
+    name: Ranger
+    combat_style: ranged
+    stamina_regen_per_room: { base: 6, per_level: 1 }
+    stamina_regen_per_turn: { base: 2, per_level: 0.25 }
+    abilities: [aimed_shot]
+    basic_attack: shoot
+
+  - id: cleric
+    name: Cleric
+    combat_style: ranged
+    mana_regen_per_room: { base: 12, per_level: 1.5 }
+    mana_harvest: { base: 4, per_level: 0.5 }   # mana gained in combat each time a mob dies
+    abilities: [mend, smite]
+    basic_attack: bonk
+# Game-wide tuning. Every key is required, and there must be exactly one config
+# section in all of content/. See docs/content-format.md.
+
+config:
+  # The content format (docs/content-format.md, "Format version"): a build reads one format only.
+  format_version: 2
+
+  hand_size: 5
+  max_deck_size: 16
+  party_size: 3
+  max_party_size: 5
+
+  # The floors of a run, in order (the first entry is floor 1); clearing the last one wins the
+  # run. Every value is set for every floor (nothing repeats from the floor above), so a longer
+  # run is a longer table.
+  #   rooms_min, rooms_max: rooms on the floor, the boss room included.
+  #   mob_scaling: floor-generated mobs (auto-filled slots and bosses) get every stat but speed times
+  #     this. Mobs from the player's cards never scale.
+  #   floor_modifiers: how many floor modifiers the floor draws (the modifiers section): the
+  #     long-term scaling of risk.
+  #   room_modifier_chance_percent: the chance (0-100) that each normal room draws a room modifier.
+  #   legacy_pack: opened into the profile's legacy cards when this is the deepest floor a run
+  #     cleared (the packs are in run_start.yaml). A deeper floor should never earn a worse pack.
+  floors:
+    - { rooms_min: 3, rooms_max: 4, mob_scaling: 1.0, floor_modifiers: 0, room_modifier_chance_percent: 45, legacy_pack: legacy_survivor }
+    - { rooms_min: 4, rooms_max: 5, mob_scaling: 1.25, floor_modifiers: 1, room_modifier_chance_percent: 45, legacy_pack: legacy_survivor }
+    - { rooms_min: 5, rooms_max: 6, mob_scaling: 1.5, floor_modifiers: 2, room_modifier_chance_percent: 45, legacy_pack: legacy_veteran }
+    - { rooms_min: 6, rooms_max: 7, mob_scaling: 1.8, floor_modifiers: 3, room_modifier_chance_percent: 45, legacy_pack: legacy_veteran }
+    - { rooms_min: 7, rooms_max: 8, mob_scaling: 2.1, floor_modifiers: 3, room_modifier_chance_percent: 45, legacy_pack: legacy_champion }
+    - { rooms_min: 8, rooms_max: 9, mob_scaling: 2.4, floor_modifiers: 4, room_modifier_chance_percent: 45, legacy_pack: legacy_champion }
+    - { rooms_min: 9, rooms_max: 10, mob_scaling: 2.7, floor_modifiers: 4, room_modifier_chance_percent: 45, legacy_pack: legacy_champion }
+  # The legacy pack of a run that clears no floor (optional: without it, such a run earns nothing).
+  legacy_pack_no_floor_cleared: legacy_scrap
+
+  # Ticks between actions = base_action_delay * speed_constant / (speed_constant + speed)
+  base_action_delay: 100
+  speed_constant: 20
+
+  # Damage taken = raw * mitigation_constant / (mitigation_constant + defense or resistance)
+  mitigation_constant: 20
+
+  # XP to go from level L to L+1 = xp_base * xp_growth^(L-1)
+  xp_base: 25
+  xp_growth: 1.45
+
+  # Damage and healing rolls come out of a shuffle bag holding these percentages.
+  damage_roll_percents: [85, 90, 95, 100, 105, 110, 115]
+# Gear, gear sets, consumables, and the packs room rewards open.
+#
+# Gear slots: armor (leans defensive), weapon (offensive), accessory (utility).
+# No class restrictions. Dead adventurers lose their gear.
+
+gear:
+  # ---- Armor ----
+  - id: leather_jerkin
+    name: Leather Jerkin
+    slot: armor
+    rarity: common
+    set: hand_me_downs
+    effects:
+      - { type: stat_bonus, stats: { defense: 2, hp: 5 } }
+
+  - id: chainmail_of_regret
+    name: Chainmail of Regret
+    slot: armor
+    rarity: uncommon
+    flavor: "Heavy. Squeaky. Works."
+    effects:
+      - { type: stat_bonus, stats: { defense: 5, hp: 10, speed: -2 } }
+
+  - id: robe_of_mild_resistance
+    name: Robe of Mild Resistance
+    slot: armor
+    rarity: uncommon
+    effects:
+      - { type: stat_bonus, stats: { resistance: 5, mana: 10 } }
+
+  - id: plate_of_the_last_guy
+    name: Plate Armor of the Last Guy
+    slot: armor
+    rarity: rare
+    set: compensation_kit
+    flavor: "Lightly used. Previous owner not included."
+    effects:
+      - { type: stat_bonus, stats: { defense: 8, hp: 20, speed: -3 } }
+
+  - id: mantle_of_quackery
+    name: Mantle of Quackery
+    slot: armor
+    rarity: legendary
+    set: court_of_the_duckling
+    flavor: "Technically a bathrobe. Technically a coronation."
+    effects:
+      - { type: stat_bonus, stats: { hp: 30, defense: 8, resistance: 8 } }
+
+  - id: dragonscale_onesie
+    name: Dragonscale Onesie
+    slot: armor
+    rarity: epic
+    effects:
+      - { type: stat_bonus, stats: { defense: 7, resistance: 7, hp: 25 } }
+
+  # ---- Weapons ----
+  - id: rusty_sword
+    name: Rusty Sword
+    slot: weapon
+    rarity: common
+    set: hand_me_downs
+    effects:
+      - { type: stat_bonus, stats: { attack: 2 } }
+
+  - id: longbow
+    name: Perfectly Normal Longbow
+    slot: weapon
+    rarity: uncommon
+    effects:
+      - { type: stat_bonus, stats: { attack: 4 } }
+
+  - id: oak_staff
+    name: Oak Staff
+    slot: weapon
+    rarity: uncommon
+    effects:
+      - { type: stat_bonus, stats: { power: 4, mana: 5 } }
+
+  - id: axe_of_overcompensation
+    name: Axe of Overcompensation
+    slot: weapon
+    rarity: rare
+    set: compensation_kit
+    effects:
+      - { type: stat_bonus, stats: { attack: 7, speed: -2 } }
+
+  - id: wand_of_unreasonable_force
+    name: Wand of Unreasonable Force
+    slot: weapon
+    rarity: epic
+    effects:
+      - { type: stat_bonus, stats: { power: 8 } }
+
+  - id: vorpal_spoon
+    name: The Vorpal Spoon
+    slot: weapon
+    rarity: legendary
+    set: court_of_the_duckling
+    flavor: "Snicker-snack."
+    effects:
+      - { type: stat_bonus, stats: { attack: 15, speed: 4 } }
+
+  # ---- Accessories ----
+  - id: lucky_rabbit_foot
+    name: Lucky Rabbit Foot
+    slot: accessory
+    rarity: common
+    flavor: "Not lucky for the rabbit."
+    effects:
+      - { type: stat_bonus, stats: { speed: 2 } }
+
+  - id: ring_of_minor_mana
+    name: Ring of Minor Mana
+    slot: accessory
+    rarity: uncommon
+    effects:
+      - { type: stat_bonus, stats: { mana: 15 } }
+
+  - id: boots_of_mild_haste
+    name: Boots of Mild Haste
+    slot: accessory
+    rarity: rare
+    effects:
+      - { type: stat_bonus, stats: { speed: 6 } }
+
+  - id: amulet_of_second_wind
+    name: Amulet of Second Wind
+    slot: accessory
+    rarity: rare
+    effects:
+      - { type: stat_bonus, stats: { stamina: 15 } }
+      - { type: grant_ability, ability: rally }
+
+  - id: crown_of_the_duckling
+    name: Crown of the Duckling
+    slot: accessory
+    rarity: legendary
+    set: court_of_the_duckling
+    flavor: "Quack."
+    effects:
+      - { type: stat_bonus, stats: { hp: 20, attack: 3, defense: 3, power: 3, resistance: 3, speed: 3 } }
+
+gear_sets:
+  # Three pieces, all legendary: the "for the lols" payoff. A real new move for whoever wears it.
+  - id: court_of_the_duckling
+    name: Court of the Duckling
+    pieces_required: 3
+    effects:
+      - { type: stat_bonus, stats: { hp: 30, attack: 10, power: 10, speed: 6 } }
+      - { type: grant_ability, ability: royal_decree }
+  # Two heavy rare pieces that make one adventurer a wall with a grudge.
+  - id: compensation_kit
+    name: The Compensation Kit
+    pieces_required: 2
+    effects:
+      - { type: stat_bonus, stats: { attack: 10, defense: 8, hp: 20, speed: 6 } }
+  - id: hand_me_downs
+    name: Hand-Me-Downs
+    pieces_required: 2
+    effects:
+      - { type: stat_bonus, stats: { hp: 8, attack: 1 } }
+
+consumables:
+  - id: healing_potion
+    name: Healing Potion
+    rarity: common
+    effects:
+      - { type: heal_adventurer, amount: 20 }
+
+  - id: suspicious_stew
+    name: Suspicious Stew
+    rarity: uncommon
+    flavor: "Contains meat. Which meat is a matter of debate."
+    effects:
+      - { type: heal_adventurer, amount: 30 }
+
+  - id: large_healing_potion
+    name: Large Healing Potion
+    rarity: rare
+    effects:
+      - { type: heal_adventurer, percent: 60 }
+
+# One pack per tier for room rewards. Each opens to one card, drawn from a
+# shuffle bag holding each card `entries` times (the number after the id).
+packs:
+  # The Fence's pack: the sure thing instead of the gamble (an off-ramp).
+  - id: sure_things
+    name: A Fair Price
+    tier: uncommon
+    quantity: 2
+    distribution:
+      healing_potion: 3
+      suspicious_stew: 3
+      large_healing_potion: 1
+      chainmail_of_regret: 1
+      longbow: 1
+
+  - id: common_loot
+    name: Common Loot
+    tier: common
+    quantity: 1
+    distribution:
+      ogre_with_a_grudge: 2
+      owlbear_mid_divorce: 2
+      gelatinous_cube_recently_fed: 2
+      basilisk_with_reading_glasses: 2
+      ominous_fog: 1
+      poison_gas_leak: 1
+      slippery_floor: 1
+      falling_piano: 1
+      spike_pit: 1
+      leather_jerkin: 1
+      rusty_sword: 1
+      lucky_rabbit_foot: 1
+      healing_potion: 4
+
+  - id: uncommon_loot
+    name: Uncommon Loot
+    tier: uncommon
+    quantity: 1
+    distribution:
+      goblin_pickpockets: 2
+      skeleton_archers: 2
+      goblin_assassin: 2
+      lottery_goblin: 2
+      inspirational_bard: 1
+      union_lunch_break: 1
+      fence_who_asks_no_questions: 1
+      armored_persons_convention: 1
+      napkin_ward: 1
+      flooded_floor: 1
+      chainmail_of_regret: 1
+      robe_of_mild_resistance: 1
+      longbow: 1
+      oak_staff: 1
+      ring_of_minor_mana: 1
+      suspicious_stew: 2
+      healing_potion: 2
+
+  - id: rare_loot
+    name: Rare Loot
+    tier: rare
+    quantity: 1
+    distribution:
+      kobold_courier: 1
+      mimic_that_gave_up: 2
+      gargoyle_between_jobs: 2
+      mimic_family_reunion: 1
+      wishing_well: 1
+      snack_break: 1
+      fog_of_indecision: 1
+      caffeine_dispenser: 1
+      war_drums: 1
+      ambush: 1
+      plate_of_the_last_guy: 1
+      axe_of_overcompensation: 1
+      boots_of_mild_haste: 1
+      amulet_of_second_wind: 1
+      large_healing_potion: 2
+
+  - id: epic_loot
+    name: Epic Loot
+    tier: epic
+    quantity: 1
+    distribution:
+      slime_wearing_a_crown: 2
+      hydra_mid_rebrand: 2
+      lich_on_probation: 2
+      hall_of_mirrors: 1
+      midas_touch: 1
+      eclipse_over_the_dungeon: 1
+      cursed_idol: 1
+      dragonscale_onesie: 1
+      wand_of_unreasonable_force: 1
+      large_healing_potion: 1
+
+  - id: legendary_loot
+    name: Legendary Loot
+    tier: legendary
+    quantity: 1
+    distribution:
+      duckling_with_treasury_key: 1
+      bard_who_owes_you_money: 1
+      dragon_doing_its_taxes: 1
+      reaper_temp_agency: 1
+      divine_intervention: 1
+      vorpal_spoon: 1
+      crown_of_the_duckling: 1
+      mantle_of_quackery: 1
+# Modifiers: the floor's danger (a flat, rising ladder, with weather from floor 2) and the rooms' deals.
+#
+# Floor modifiers (scope: floor) are drawn at camp, shown beside the boss, and in force in every room of the floor,
+# the boss room and the player's own mobs included. They are pure risk: the engine refuses one that pays.
+# Floor 2 draws one of the mild entries (a flat amount, a hazard, a percentage, or one patch of weather); floor 3 draws two of the heavy
+# entries (flat amounts, hazards, percentages) or of the weather that rolls per room. A "one of" or "chance of" effect is settled once per room,
+# just before its battle, and the card shows every option at camp and in every room.
+# Room modifiers (scope: room) are drawn per normal room (never a boss room) and seen only when that room is revealed.
+
+modifiers:
+  # ===== Floor 2: the mild versions (flat amounts, hazards, percentages) =====
+  - id: freshly_sharpened_everything
+    name: Freshly Sharpened Everything
+    flavor: "Someone ran a whetstone over the whole floor. Including the soup."
+    scope: floor
+    weight: 3
+    min_floor: 2
+    max_floor: 3
+    effects:
+      - { type: mob_stats, stat: attack, amount: 3 }
+
+  - id: load_bearing_monsters
+    name: Load-Bearing Monsters
+    flavor: "The structural report says the monsters are holding the ceiling up. Nobody asked how."
+    scope: floor
+    weight: 3
+    min_floor: 2
+    max_floor: 3
+    effects:
+      - { type: mob_stats, stat: hp, amount: 15 }
+
+  - id: complimentary_espresso
+    name: Complimentary Espresso
+    flavor: "Self-serve. Every monster on this floor has had four."
+    scope: floor
+    weight: 2
+    min_floor: 2
+    max_floor: 3
+    effects:
+      - { type: mob_stats, stat: speed, amount: 3 }
+
+  - id: draughty_corridors
+    name: Draughty Corridors
+    flavor: "A cold wind finds your name and uses it."
+    scope: floor
+    weight: 3
+    min_floor: 2
+    max_floor: 3
+    effects:
+      - { type: instant_damage, affects: party, amount: 2, damage_type: true, trigger: room_enter }
+
+  - id: mostly_rain
+    name: Mostly Rain
+    flavor: "The roof has opinions about the weather. The weather has opinions about you."
+    scope: floor
+    weight: 2
+    min_floor: 2
+    max_floor: 3
+    effects:
+      - { type: periodic_damage, affects: everyone, amount: 1, every_ticks: 70 }
+
+  - id: gym_membership_included
+    name: Gym Membership Included
+    flavor: "Every monster on this floor has been lifting. They would like to show you."
+    scope: floor
+    weight: 2
+    min_floor: 2
+    max_floor: 3
+    effects:
+      - { type: mob_stats, stat: hp, percent: 20 }
+
+  - id: bad_attitudes
+    name: Bad Attitudes
+    flavor: "Staff morale survey: one star. Staff are armed."
+    scope: floor
+    weight: 2
+    min_floor: 2
+    max_floor: 3
+    effects:
+      - { type: mob_stats, stat: attack, percent: 25 }
+
+  # ===== Floor 2: a little weather =====
+  - id: patchy_drizzle
+    name: Patchy Drizzle
+    flavor: "A chance of rain, indoors. The forecaster has been let go."
+    scope: floor
+    weight: 3
+    min_floor: 2
+    max_floor: 3
+    effects:
+      - type: weighted_one_of
+        options:
+          - { weight: 40, effect: { type: periodic_damage, affects: everyone, amount: 2, every_ticks: 70 } }
+
+  # ===== Floor 3 and deeper: the heavy versions =====
+  - id: armed_to_the_teeth
+    name: Armed to the Teeth
+    flavor: "The dentists on this floor are very busy, and very armed."
+    scope: floor
+    weight: 3
+    min_floor: 4
+    effects:
+      - { type: mob_stats, stat: attack, amount: 6 }
+      - { type: mob_stats, stat: hp, amount: 20 }
+
+  - id: double_espresso
+    name: Double Espresso, No Sugar
+    flavor: "The monsters are shaking. So is the floor."
+    scope: floor
+    weight: 2
+    min_floor: 4
+    effects:
+      - { type: mob_stats, stat: speed, amount: 7 }
+      - { type: mob_stats, stat: attack, amount: 2 }
+
+  - id: reinforced_everything
+    name: Reinforced Everything
+    flavor: "The structural engineers have signed off on the monsters. Mostly."
+    scope: floor
+    weight: 3
+    min_floor: 4
+    effects:
+      - { type: mob_stats, stat: hp, amount: 35 }
+
+  - id: rolling_blackout
+    name: Rolling Blackout
+    flavor: "The lights go out one room at a time. The Guild is investigating itself."
+    scope: floor
+    weight: 3
+    min_floor: 4
+    effects:
+      - { type: instant_damage, affects: party, amount: 4, damage_type: true, trigger: room_enter }
+      - { type: stat_modifier, affects: party, stat: speed, percent: -10 }
+
+  - id: torrential_rain
+    name: Torrential Rain, Indoors
+    flavor: "Facilities has been called. Facilities is also wet."
+    scope: floor
+    weight: 2
+    min_floor: 4
+    effects:
+      - { type: periodic_damage, affects: everyone, amount: 2, every_ticks: 70 }
+
+  - id: personal_trainers_included
+    name: Personal Trainers Included
+    flavor: "Every monster has a plan, a protein shake and a tragic backstory."
+    scope: floor
+    weight: 2
+    min_floor: 4
+    effects:
+      - { type: mob_stats, stat: hp, percent: 40 }
+
+  - id: open_plan_rage
+    name: Open-Plan Rage
+    flavor: "Nobody here has had a private office in years. Nobody here is calm."
+    scope: floor
+    weight: 2
+    min_floor: 4
+    effects:
+      - { type: mob_stats, stat: attack, percent: 35 }
+
+  # ===== Floor 3 and deeper: weather that rolls =====
+  - id: wild_magic_leak
+    name: A Wild Magic Leak
+    flavor: "Facilities says it is not their department. It is, at present, everyone's."
+    scope: floor
+    weight: 4
+    min_floor: 4
+    effects:
+      - type: one_of
+        effects:
+          - { type: mob_stats, stat: attack, amount: 6 }
+          - { type: mob_stats, stat: hp, amount: 30 }
+          - { type: mob_stats, stat: speed, amount: 6 }
+          - { type: instant_damage, affects: party, amount: 6, damage_type: true }
+          - { type: stat_modifier, affects: party, stat: speed, percent: -20 }
+
+  - id: dice_night
+    name: Dice Night
+    flavor: "The monsters are playing something with rules. The rules are changing."
+    scope: floor
+    weight: 4
+    min_floor: 4
+    effects:
+      - type: weighted_one_of
+        options:
+          - { weight: 35, effect: { type: mob_stats, stat: attack, percent: 50 } }
+          - { weight: 35, effect: { type: mob_stats, stat: hp, percent: 50 } }
+
+  # ===== Room modifiers: the room's own deal =====
+  - id: quiet_corner
+    name: A Quiet Corner
+    flavor: "Somebody left a cot, a kettle and a note: 'Back in ten.'"
+    scope: room
+    weight: 4
+    effects:
+      - { type: rest, percent: 35 }
+
+  - id: a_proper_cot
+    name: A Proper Cot
+    flavor: "Clean sheets. A pillow. Several large, protective roommates."
+    scope: room
+    weight: 2
+    min_floor: 2
+    effects:
+      - { type: stat_modifier, affects: enemies, stat: attack, percent: 25 }
+      - { type: rest, percent: 60 }
+
+  - id: rigged_with_traps
+    name: Rigged with Traps
+    flavor: "The last party's survivors left this room a lot of notes."
+    scope: room
+    weight: 3
+    min_floor: 2
+    effects:
+      - { type: instant_damage, affects: party, amount: 4, damage_type: true, trigger: room_enter }
+
+  - id: freshly_mopped
+    name: Freshly Mopped
+    flavor: "Wet Floor signs, one per monster. Not one per adventurer."
+    scope: room
+    weight: 2
+    effects:
+      - { type: stat_modifier, affects: party, stat: speed, percent: -30 }
+      - { type: xp_multiplier, percent: 20 }
+
+  - id: foul_mood
+    name: The Staff Are in a Mood
+    flavor: "Somebody microwaved fish. Everybody noticed."
+    scope: room
+    weight: 2
+    min_floor: 2
+    effects:
+      - { type: stat_modifier, affects: enemies, stat: attack, percent: 30 }
+
+  - id: treasure_under_guard
+    name: Treasure Under Guard
+    flavor: "The guard is a bit big for the job. So is the treasure."
+    scope: room
+    weight: 3
+    effects:
+      - { type: mob_stats, stat: hp, percent: 30 }
+      - { type: reward, pack: rare_loot }
+
+  - id: cursed_hoard
+    name: Cursed Hoard
+    flavor: "The gold is cold. The gold is also a little bit on fire."
+    scope: room
+    weight: 2
+    min_floor: 2
+    effects:
+      - { type: stat_modifier, affects: party, stat: defense, percent: -30 }
+      - { type: reward, pack: epic_loot }
+
+  - id: vault_door
+    name: The Vault Door Is Open
+    flavor: "It is open because something inside would like a word."
+    scope: room
+    weight: 2
+    min_floor: 2
+    effects:
+      - { type: stat_modifier, affects: enemies, stat: attack, percent: 40 }
+      - { type: replace_reward, pack: epic_loot }
+
+  - id: lecture_in_progress
+    name: A Lecture in Progress
+    flavor: "Attendance is mandatory. So is the exit exam."
+    scope: room
+    weight: 2
+    min_floor: 2
+    effects:
+      - { type: stat_modifier, affects: enemies, stat: attack, percent: 30 }
+      - { type: xp_multiplier, percent: 30 }
+
+  - id: wanted_poster
+    name: Wanted Poster (You)
+    flavor: "The likeness is flattering. The reward is not for you."
+    scope: room
+    weight: 2
+    effects:
+      - { type: stat_modifier, affects: enemies, stat: speed, percent: 30 }
+      - { type: xp_multiplier, percent: 30 }
+
+  - id: overstocked_pantry
+    name: An Overstocked Pantry
+    flavor: "Everything is expired. Everything is, regrettably, edible."
+    scope: room
+    weight: 2
+    effects:
+      - { type: reward, pack: sure_things }
+
+  - id: open_bar
+    name: Open Bar
+    flavor: "Everyone is brave. Nobody is paying."
+    scope: room
+    weight: 2
+    effects:
+      - { type: stat_modifier, affects: party, stat: attack, percent: 25 }
+      - { type: replace_reward, pack: common_loot }
+
+  - id: lucky_day
+    name: Lucky Day (Terms Apply)
+    flavor: "Everything in here is on sale. Everything in here has noticed."
+    scope: room
+    weight: 2
+    effects:
+      - { type: stat_modifier, affects: enemies, stat: speed, percent: 20 }
+      - type: weighted_one_of
+        options:
+          - { weight: 8, effect: { type: reward, pack: legendary_loot } }
+          - { weight: 20, effect: { type: reward, pack: epic_loot } }
+          - { weight: 30, effect: { type: reward, pack: rare_loot } }
+
+  - id: double_or_nothing
+    name: Double or Nothing
+    flavor: "The sign says 'Everyone wins!' in small print: 'Everyone, once.'"
+    scope: room
+    weight: 2
+    min_floor: 2
+    effects:
+      - type: one_of
+        effects:
+          - { type: reward, pack: legendary_loot }
+          - { type: instant_damage, affects: party, amount: 15, damage_type: true }
+
+# Person cards: who an adventurer is. Base stats at level 1 and growth per
+# level. A person is hired into a class card at the start of a run.
+#
+# Each has natural strengths (Bork is built to hit things, Grimbald to pray),
+# but nothing stops a scholar from picking up an axe.
+
+people:
+  # ---- Sturdy ----
+  - id: bork
+    name: Bork
+    base_stats: { hp: 48, mana: 0, stamina: 30, attack: 8, defense: 5, power: 0, resistance: 2, speed: 10 }
+    growth: { hp: 9, stamina: 3, attack: 1.5, defense: 1, resistance: 0.5, speed: 0.3 }
+
+  - id: hilda
+    name: Hilda
+    base_stats: { hp: 52, mana: 0, stamina: 28, attack: 7, defense: 6, power: 0, resistance: 2, speed: 9 }
+    growth: { hp: 9.5, stamina: 3, attack: 1.4, defense: 1.1, resistance: 0.5, speed: 0.3 }
+
+  # ---- Nimble ----
+  - id: elspeth
+    name: Elspeth
+    base_stats: { hp: 32, mana: 0, stamina: 24, attack: 9, defense: 2, power: 0, resistance: 3, speed: 14 }
+    growth: { hp: 6, stamina: 2, attack: 1.8, defense: 0.5, resistance: 0.5, speed: 0.5 }
+
+  - id: pip
+    name: Pip
+    base_stats: { hp: 30, mana: 0, stamina: 26, attack: 10, defense: 2, power: 0, resistance: 3, speed: 15 }
+    growth: { hp: 5.5, stamina: 2.2, attack: 1.9, defense: 0.5, resistance: 0.5, speed: 0.5 }
+
+  # ---- Wise ----
+  - id: grimbald
+    name: Grimbald
+    base_stats: { hp: 34, mana: 40, stamina: 0, attack: 3, defense: 3, power: 8, resistance: 6, speed: 9 }
+    growth: { hp: 6, mana: 4, attack: 0.5, defense: 0.7, power: 1.5, resistance: 1, speed: 0.3 }
+
+  - id: mirabel
+    name: Mirabel
+    base_stats: { hp: 36, mana: 38, stamina: 0, attack: 3, defense: 3, power: 9, resistance: 5, speed: 9 }
+    growth: { hp: 6.2, mana: 3.8, attack: 0.5, defense: 0.7, power: 1.6, resistance: 0.9, speed: 0.3 }
+
+  # ---- Only met as recruits (adventurers.yaml) ----
+  - id: thrag
+    name: Thrag
+    base_stats: { hp: 50, mana: 0, stamina: 30, attack: 8, defense: 5, power: 0, resistance: 2, speed: 9 }
+    growth: { hp: 9, stamina: 3, attack: 1.5, defense: 1, resistance: 0.5, speed: 0.3 }
+
+  - id: fennick
+    name: Fennick
+    base_stats: { hp: 31, mana: 0, stamina: 24, attack: 9, defense: 2, power: 0, resistance: 3, speed: 15 }
+    growth: { hp: 6, stamina: 2, attack: 1.8, defense: 0.5, resistance: 0.5, speed: 0.5 }
+
+  - id: wendeline
+    name: Wendeline
+    base_stats: { hp: 34, mana: 42, stamina: 0, attack: 3, defense: 3, power: 8, resistance: 6, speed: 9 }
+    growth: { hp: 6, mana: 4, attack: 0.5, defense: 0.7, power: 1.5, resistance: 1, speed: 0.3 }
+# Rooms: the floor deck. Each room has built-in effects (they last the
+# whole room) and slots the player fills from their hand.
+#
+# Slot keys:
+#   type:            aura | condition | mob
+#   order:           wave number (mob and condition slots). Same order = same wave.
+#   autofill:        floor generation puts one of these cards here
+#   autofill_chance: percent chance autofill happens (default 100)
+#   locked:          the player can't play over it (needs autofill_chance 100)
+#
+# Boss rooms: is_boss: true, and the boss slot is marked boss: true (a locked mob slot in the last wave).
+#
+# A room with nothing in its slots is cleared automatically, but its room enter /
+# room exit triggers still fire in order (docs/trigger-order.md), so an "empty"
+# room is not necessarily safe.
+
+rooms:
+  - id: rickety_rope_bridge
+    name: Rickety Rope Bridge
+    flavor: "Halfway across, someone always says 'it'll hold'."
+    weight: 5
+    effects:
+      - { type: instant_damage, affects: party, amount: 6, damage_type: true, trigger: room_enter }
+      - { type: instant_damage, affects: party, amount: 6, damage_type: true, trigger: room_exit }
+      - { type: reward, pack: uncommon_loot }
+    slots:
+      - { type: aura }
+      - { type: mob, order: 1 }
+
+  - id: suspiciously_quiet_shrine
+    name: Suspiciously Quiet Shrine
+    flavor: "A sign reads: 'Free healing. Definitely not a trap.' It is mostly not a trap."
+    weight: 3
+    effects:
+      - { type: instant_heal, affects: party, amount: 10, trigger: room_exit }
+    slots:
+      - { type: condition, order: 1 }
+      - { type: mob, order: 1 }
+
+  - id: damp_corridor
+    name: Damp Corridor
+    flavor: "It drips. It always drips."
+    weight: 10
+    slots:
+      - { type: aura }
+      - { type: mob, order: 1 }
+      - { type: mob, order: 1, autofill: [rat_swarm], autofill_chance: 50 }
+      - { type: condition, order: 1 }
+      - { type: mob, order: 2 }
+
+  - id: guard_post
+    name: Abandoned Guard Post
+    flavor: "The guards left. Their lunch did not. Their cots are still warm."
+    weight: 8
+    effects:
+      - { type: reward, pack: common_loot }
+      - { type: rest, percent: 35 }
+    slots:
+      - { type: mob, order: 1, autofill: [guard_post_goblins] }
+      - { type: condition, order: 1 }
+      - { type: mob, order: 2 }
+      - { type: aura }
+
+  - id: collapsed_library
+    name: Collapsed Library
+    flavor: "Overdue fines: lethal."
+    weight: 6
+    effects:
+      - { type: periodic_damage, affects: party, amount: 2, every_ticks: 120 }
+      - { type: reward, pack: uncommon_loot }
+    slots:
+      - { type: aura }
+      - { type: mob, order: 1 }
+      - { type: mob, order: 1 }
+      - { type: condition, order: 2 }
+      - { type: mob, order: 2 }
+
+  - id: mushroom_grotto
+    name: Mushroom Grotto
+    flavor: "Everyone moves a little slower. Some of the mushrooms are watching."
+    weight: 6
+    effects:
+      - { type: stat_modifier, affects: everyone, stat: speed, percent: -15 }
+    slots:
+      - { type: mob, order: 1, autofill: [giant_centipede], autofill_chance: 60 }
+      - { type: condition, order: 1, autofill: [dripping_ceiling], autofill_chance: 30 }
+      - { type: mob, order: 2 }
+      - { type: aura }
+      - { type: aura }
+
+  - id: guarded_closet
+    name: Suspiciously Guarded Closet
+    flavor: "Whatever is in there, the ogre really wants to keep it."
+    weight: 3
+    effects:
+      - { type: reward, pack: rare_loot }
+    slots:
+      - { type: mob, order: 1, autofill: [ogre_with_a_grudge], locked: true }
+      - { type: aura }
+
+  - id: recruitment_office
+    name: Adventurers' Guild Recruitment Office
+    flavor: "Survive the interview and someone signs up. The interviewer is an owlbear."
+    weight: 2
+    effects:
+      - { type: reward, pack: guild_recruits }
+    slots:
+      - { type: mob, order: 1, autofill: [owlbear_mid_divorce], locked: true }
+      - { type: condition, order: 1 }
+      - { type: mob, order: 2 }
+
+  - id: treasure_vault
+    name: Treasure Vault
+    flavor: "Guarded by a cube that ate the last guard."
+    weight: 3
+    min_floor: 2
+    effects:
+      - { type: reward, pack: epic_loot }
+    slots:
+      - { type: mob, order: 1, autofill: [gelatinous_cube_recently_fed], locked: true }
+      - { type: mob, order: 2 }
+      - { type: aura }
+
+  - id: orc_barracks
+    name: Orc Barracks
+    flavor: "Lights out at nine. Fights out at nine-oh-one."
+    weight: 5
+    min_floor: 2
+    effects:
+      - { type: reward, pack: uncommon_loot }
+    slots:
+      - { type: mob, order: 1, autofill: [orc_patrol], locked: true }
+      - { type: condition, order: 1 }
+      - { type: aura }
+      - { type: mob, order: 2 }
+
+  - id: crypt_choir_loft
+    name: The Crypt's Choir Loft
+    flavor: "Four skeletons, one hymn, no tempo."
+    weight: 4
+    min_floor: 2
+    effects:
+      - { type: reward, pack: rare_loot }
+    slots:
+      - { type: mob, order: 1, autofill: [skeleton_choir], locked: true }
+      - { type: aura }
+      - { type: condition, order: 1 }
+
+  - id: staff_canteen
+    name: The Staff Canteen
+    flavor: "Soup of the day: unspecified. Allergens: the staff."
+    weight: 4
+    effects:
+      - { type: reward, pack: uncommon_loot }
+      - { type: rest, percent: 45 }
+    slots:
+      - { type: mob, order: 1 }
+      - { type: condition, order: 1 }
+      - { type: aura }
+
+  - id: cursed_armory
+    name: The Cursed Armoury
+    flavor: "Every suit of armour is empty. Every suit of armour is hostile."
+    weight: 3
+    min_floor: 3
+    effects:
+      - { type: reward, pack: rare_loot }
+    slots:
+      - { type: mob, order: 1, autofill: [animated_armour_pair], locked: true }
+      - { type: aura }
+      - { type: condition, order: 1 }
+
+  - id: troll_toll_bridge
+    name: The Troll Toll Bridge
+    flavor: "'Exact change only.' The change is your teeth."
+    weight: 3
+    min_floor: 4
+    effects:
+      - { type: instant_damage, affects: party, amount: 6, damage_type: true, trigger: room_enter }
+      - { type: reward, pack: epic_loot }
+    slots:
+      - { type: mob, order: 1, autofill: [troll_at_the_toll], locked: true }
+      - { type: aura }
+
+  - id: wizards_lending_library
+    name: The Wizards' Lending Library
+    flavor: "Overdue books return themselves. With interest."
+    weight: 3
+    min_floor: 4
+    effects:
+      - { type: reward, pack: epic_loot }
+    slots:
+      - { type: mob, order: 1, autofill: [library_wizards], locked: true }
+      - { type: aura }
+      - { type: condition, order: 1 }
+
+  - id: dragon_overflow_parking
+    name: The Dragon's Overflow Parking
+    flavor: "Permit holders only. The permit is a dragon."
+    weight: 2
+    min_floor: 5
+    effects:
+      - { type: reward, pack: legendary_loot }
+    slots:
+      - { type: mob, order: 1, autofill: [parking_wyrmling], locked: true }
+      - { type: aura }
+      - { type: condition, order: 1 }
+
+  - id: roadside_inn
+    name: The Roadside Inn (Beds by the Hour)
+    flavor: "The sign says VACANCY. The vacancy is you."
+    weight: 3
+    min_floor: 3
+    effects:
+      - { type: reward, pack: uncommon_loot }
+      - { type: rest, percent: 55 }
+    slots:
+      - { type: mob, order: 1 }
+      - { type: condition, order: 1 }
+
+  # ===================== BOSS ROOMS (record 5, scripts/roster.py) =====================
+  - id: rat_king_throne
+    name: Throne Room of the Rat King
+    flavor: "The throne is made of cheese. Do not mention it."
+    is_boss: true
+    min_floor: 1
+    max_floor: 1
+    slots:
+      - { type: aura }
+      - { type: mob, order: 1, autofill: [rat_court] }
+      - { type: mob, order: 1 }
+      - { type: condition, order: 2 }
+      - { type: mob, order: 2, autofill: [boss_rat_king], locked: true, boss: true }
+
+  - id: foremans_office
+    name: The Foreman's Office (Hard Hats Required)
+    flavor: "A sign says 'Days since last incident: 0'. The sign is on fire."
+    is_boss: true
+    min_floor: 1
+    max_floor: 1
+    slots:
+      - { type: aura }
+      - { type: mob, order: 1, autofill: [gruk_safety_officers], locked: true }
+      - { type: mob, order: 1 }
+      - { type: condition, order: 2 }
+      - { type: mob, order: 2, autofill: [boss_gruk], locked: true, boss: true }
+
+  - id: hoa_meeting_room
+    name: The Homeowners' Association Meeting Room
+    flavor: "Item one: the mould. The mould has the chair."
+    is_boss: true
+    min_floor: 2
+    max_floor: 2
+    effects:
+      - { type: periodic_damage, affects: party, amount: 2, every_ticks: 100 }
+    slots:
+      - { type: aura }
+      - { type: mob, order: 1, autofill: [hoa_residents] }
+      - { type: mob, order: 1 }
+      - { type: condition, order: 2 }
+      - { type: mob, order: 2, autofill: [boss_spore_mother], locked: true, boss: true }
+
+  - id: giants_kitchen
+    name: The Giant's Mom's Kitchen
+    flavor: "You will eat something. You will not like it."
+    is_boss: true
+    min_floor: 2
+    max_floor: 2
+    slots:
+      - { type: aura }
+      - { type: mob, order: 1 }
+      - { type: condition, order: 1 }
+      - { type: condition, order: 2 }
+      - { type: mob, order: 2, autofill: [boss_hill_giants_mom], locked: true, boss: true }
+
+  - id: revenue_office
+    name: The Goblin Revenue Office (Please Take a Number)
+    flavor: "The queue is the dungeon. The dungeon is the queue."
+    is_boss: true
+    min_floor: 3
+    max_floor: 3
+    slots:
+      - { type: aura }
+      - { type: mob, order: 1, autofill: [junior_auditors] }
+      - { type: mob, order: 1 }
+      - { type: condition, order: 2 }
+      - { type: mob, order: 2, autofill: [boss_tax_collector], locked: true, boss: true }
+
+  - id: necromancers_book_club
+    name: The Necromancers' Book Club
+    flavor: "This month's book is about you. Chapter one is the last chapter."
+    is_boss: true
+    min_floor: 3
+    max_floor: 3
+    slots:
+      - { type: aura }
+      - { type: mob, order: 1, autofill: [book_club_skeletons] }
+      - { type: mob, order: 1 }
+      - { type: condition, order: 1 }
+      - { type: condition, order: 2 }
+      - { type: mob, order: 2, autofill: [boss_necromancer], locked: true, boss: true }
+
+  - id: facilities_office
+    name: The Facilities Office (Do Not Lean On Anything)
+    flavor: "Everything here is load-bearing. Including the staff."
+    is_boss: true
+    min_floor: 4
+    max_floor: 4
+    effects:
+      - { type: stat_modifier, affects: party, stat: speed, percent: -15 }
+    slots:
+      - { type: aura }
+      - { type: mob, order: 1, autofill: [load_bearing_statues], locked: true }
+      - { type: mob, order: 1 }
+      - { type: condition, order: 2 }
+      - { type: mob, order: 2, autofill: [boss_gargoyle_steward], locked: true, boss: true }
+
+  - id: kobold_sorting_office
+    name: The Kobold Overnight Sorting Office
+    flavor: "Next-day delivery. Your next day."
+    is_boss: true
+    min_floor: 4
+    max_floor: 4
+    slots:
+      - { type: aura }
+      - { type: mob, order: 1, autofill: [express_couriers] }
+      - { type: mob, order: 1 }
+      - { type: condition, order: 2 }
+      - { type: mob, order: 2, autofill: [boss_pony_express], locked: true, boss: true }
+
+  - id: probation_review
+    name: The Probation Review Room
+    flavor: "Your performance has been noted. By the dead."
+    is_boss: true
+    min_floor: 5
+    max_floor: 5
+    slots:
+      - { type: aura }
+      - { type: mob, order: 1, autofill: [skeleton_interns], locked: true }
+      - { type: mob, order: 1 }
+      - { type: condition, order: 1 }
+      - { type: condition, order: 2 }
+      - { type: mob, order: 2, autofill: [boss_lich_probation], locked: true, boss: true }
+
+  - id: landlords_estate
+    name: The Landlord's Estate (Rent Is Due)
+    flavor: "The lease says 'quiet enjoyment'. The lease is a mimic."
+    is_boss: true
+    min_floor: 5
+    max_floor: 5
+    slots:
+      - { type: aura }
+      - { type: mob, order: 1, autofill: [mimic_tenants], locked: true }
+      - { type: mob, order: 1 }
+      - { type: condition, order: 1 }
+      - { type: condition, order: 2 }
+      - { type: mob, order: 2, autofill: [boss_mimic_landlord], locked: true, boss: true }
+
+  - id: dracolich_lair
+    name: Lair of the Dracolich on a Diet
+    flavor: "It has not eaten in three hundred years. It is cranky."
+    is_boss: true
+    min_floor: 6
+    max_floor: 6
+    slots:
+      - { type: aura }
+      - { type: aura }
+      - { type: mob, order: 1 }
+      - { type: condition, order: 1 }
+      - { type: condition, order: 2 }
+      - { type: mob, order: 2, autofill: [boss_dracolich], locked: true, boss: true }
+
+  - id: hydra_boardroom
+    name: The Hydra Board of Directors
+    flavor: "A quorum is four heads. They have never once agreed."
+    is_boss: true
+    min_floor: 6
+    max_floor: 6
+    slots:
+      - { type: aura }
+      - { type: aura }
+      - { type: mob, order: 1 }
+      - { type: condition, order: 1 }
+      - { type: condition, order: 2 }
+      - { type: mob, order: 2, autofill: [boss_hydra], locked: true, boss: true }
+
+  - id: reaper_regional_office
+    name: The Reaper Temp Agency, Regional Office
+    flavor: "Everyone here is on a short contract. Yours is shorter."
+    is_boss: true
+    min_floor: 7
+    max_floor: 7
+    slots:
+      - { type: aura }
+      - { type: aura }
+      - { type: mob, order: 1, autofill: [temp_reapers], locked: true }
+      - { type: mob, order: 1 }
+      - { type: condition, order: 1 }
+      - { type: condition, order: 2 }
+      - { type: mob, order: 2, autofill: [boss_reaper_director], locked: true, boss: true }
+
+  - id: owners_office
+    name: The Owner-Operator's Office
+    flavor: "A framed sign: 'Under new management'. Under it: 'Under old management'."
+    is_boss: true
+    min_floor: 7
+    max_floor: 7
+    slots:
+      - { type: aura }
+      - { type: aura }
+      - { type: mob, order: 1, autofill: [compliance_ogres], locked: true }
+      - { type: mob, order: 2, autofill: [executive_assistants], locked: true }
+      - { type: condition, order: 2 }
+      - { type: condition, order: 3 }
+      - { type: mob, order: 3, autofill: [boss_dungeon_management], locked: true, boss: true }
+# How a run starts and what it leaves behind.
+#
+# starter_libraries: one is picked per run (by weight). The run library is its
+# fixed cards, plus whatever its packs open to, plus a copy of every legacy
+# card in the profile. The party is built from the people and classes in it,
+# and the threat cards fill the deck (up to max_deck_size; extras wait in the
+# library). Nothing here outlasts the run.
+#
+# Legacy packs (at the end of this file): when a run ends, one is opened into
+# the profile's legacy cards: the pack of the deepest floor cleared, or the
+# no-floor pack (config.yaml, "floors" and "legacy_pack_no_floor_cleared").
+
+starter_libraries:
+  - id: guild_standard
+    weight: 1
+    fixed:
+      # People and classes for the party (any person can take any class).
+      bork: 1
+      hilda: 1
+      elspeth: 1
+      pip: 1
+      grimbald: 1
+      mirabel: 1
+      fighter: 2
+      ranger: 2
+      cleric: 2
+      # Threat cards for the deck.
+      ogre_with_a_grudge: 1
+      owlbear_mid_divorce: 1
+      gelatinous_cube_recently_fed: 1
+      basilisk_with_reading_glasses: 1
+      goblin_pickpockets: 1
+      ominous_fog: 1
+      poison_gas_leak: 1
+      falling_piano: 1
+      slippery_floor: 1
+      spike_pit: 1
+      skeleton_archers: 1
+      goblin_assassin: 1
+      inspirational_bard: 1
+      union_lunch_break: 1
+
+packs:
+  - id: legacy_scrap
+    name: Scrap of a Dead Party
+    tier: common
+    quantity: 1
+    distribution:
+      ogre_with_a_grudge: 1
+      owlbear_mid_divorce: 1
+      gelatinous_cube_recently_fed: 1
+      basilisk_with_reading_glasses: 1
+      rat_swarm: 1
+      giant_centipede: 1
+      ominous_fog: 1
+      poison_gas_leak: 1
+      slippery_floor: 1
+      falling_piano: 1
+      spike_pit: 1
+      dripping_ceiling: 1
+
+  - id: legacy_survivor
+    name: Survivor's Keepsake
+    tier: uncommon
+    quantity: 1
+    distribution:
+      goblin_pickpockets: 1
+      skeleton_archers: 1
+      goblin_assassin: 1
+      inspirational_bard: 1
+      union_lunch_break: 1
+
+  - id: legacy_veteran
+    name: Veteran's Trophy
+    tier: rare
+    quantity: 1
+    distribution:
+      kobold_courier: 1
+      mimic_that_gave_up: 1
+      snack_break: 1
+      thrag: 1
+
+  - id: legacy_champion
+    name: Champion's Hoard
+    tier: epic
+    quantity: 2
+    distribution:
+      slime_wearing_a_crown: 1
+      hall_of_mirrors: 1
+      fennick: 1
+      wendeline: 1
